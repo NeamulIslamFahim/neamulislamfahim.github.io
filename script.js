@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+    document.documentElement.classList.add('js');
+
     const header = document.querySelector('header');
     const burger = document.querySelector('.burger');
     const nav = document.querySelector('.nav-links');
@@ -67,15 +69,21 @@ document.addEventListener('DOMContentLoaded', function () {
     // Burger menu toggle.
     if (burger && nav) {
         burger.addEventListener('click', () => {
-            nav.classList.toggle('nav-active');
-            burger.classList.toggle('toggle');
+            const isOpen = nav.classList.toggle('nav-active');
+            burger.classList.toggle('toggle', isOpen);
+            burger.setAttribute('aria-expanded', String(isOpen));
         });
     }
 
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
-            nav.classList.remove('nav-active');
-            burger.classList.remove('toggle');
+            if (nav) {
+                nav.classList.remove('nav-active');
+            }
+            if (burger) {
+                burger.classList.remove('toggle');
+                burger.setAttribute('aria-expanded', 'false');
+            }
         });
     });
 
